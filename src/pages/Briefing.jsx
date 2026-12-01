@@ -6,7 +6,7 @@ const inp="w-full border border-ink/20 rounded-md px-3 py-2 bg-white";
 export default function Briefing(){const [v,setV]=useState({name:'',org:'',role:'',email:'',agency:'',interest:INT[0],area:AREA[0],msg:''});const set=k=>e=>setV({...v,[k]:e.target.value});
  const submit=e=>{e.preventDefault();const b=`Name: ${v.name}\nOrganization: ${v.org}\nRole: ${v.role}\nEmail: ${v.email}\nAgency: ${v.agency}\nInterest: ${v.interest}\nArea: ${v.area}\n\n${v.msg}`;
   window.location.href='mailto:info@iZen.ai?subject='+encodeURIComponent('Briefing request: '+v.interest)+'&body='+encodeURIComponent(b)};
- return(<section className="wrap py-16 max-w-2xl"><h1 className="h-display text-4xl md:text-5xl font-light leading-[1.15]">Request a Briefing</h1>
+ return(<section className="wrap py-16 max-w-2xl"><h1 className="h-display text-4xl md:text-5xl font-light leading-[1.15]">Request Briefing</h1>
   <p className="mt-4 text-lg text-steel">Let’s talk about your workforce and operations.</p>
   <form onSubmit={submit} className="mt-8 grid gap-4">
    <F label="Name"><input required className={inp} value={v.name} onChange={set('name')}/></F>

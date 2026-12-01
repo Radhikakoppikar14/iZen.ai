@@ -6,14 +6,13 @@ export const BRIEF='#/briefing';
 const META={'/':['iZen ai | ZenLight and OpsZen: Trusted AI for the workforce and the work','ZenLight prepares the workforce. OpsZen guides the work. Trusted AI for high-consequence frontline work, available through SBIR Phase III, GSA MAS, Tradewinds and Army DevX.'],'/opszen':['OpsZen™: Trusted AI for High-Consequence Work | iZen ai','OpsZen guides maintainers and inspectors at the point of work, hands-free, online or offline, grounded in approved sources. Available for pilots through Tradewinds, Army DevX and GSA MAS.']};
 const P=(id,page='/')=>({page,id});
 const S=k=>({to:'/page/'+k});
-// Menu: one page per item; only Company has a dropdown (client request). Review doc section 3. Every link stays inside this site: built pages, sections of Home/OpsZen, or a "being prepared" page.
+// Menu (Website Updates Nov-2026): Platform, Programs, Work With Us, Resources, Company, then the Request Briefing button. No "Services" item. Every link stays inside this site: built pages, sections of Home/OpsZen, or a "being prepared" page.
 const MENU=[
- ['OpsZen',{to:'/opszen'},[]],
- ['ZenLight',S('zenlight'),[]],
- ['Platform',P('how-it-fits'),[]],
- ['How to Buy',P('how-to-buy'),[]],
- ['Workforce Programs',S('workforce-programs'),[]],
- ['Company',S('about'),[['About',S('about')],['Leadership & Advisors',S('leadership')],['Investors',S('investors')],['News & Resources',S('news')],['Contact',{to:'/briefing'}]]]
+ ['Platform',P('how-it-fits'),[['ZenLight',S('zenlight')],['OpsZen',{to:'/opszen'}],['iZen-LEAP',S('leap')]]],
+ ['Programs',S('workforce-programs'),[['Boots2Bytes',S('boots2bytes')],['iZen-Academy',S('academy')]]],
+ ['Work With Us',P('how-to-buy'),[['Government',S('government')],['Commercial',S('commercial')]]],
+ ['Resources',S('news'),[['Case Studies',S('case-studies')],['Blogs',S('blogs')],['Podcasts',S('podcasts')]]],
+ ['Company',S('about'),[['About Us',S('about')],['Leadership',S('leadership')],['Newsroom',S('newsroom')],['Contact',{to:'/briefing'}]]]
 ];
 const Chev=({c=''})=><svg viewBox="0 0 12 12" className={'w-3 h-3 ml-2 transition-transform duration-200 '+c} aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 // One link component for all three kinds of target: router page, external izen.ai page, or a section on Home/OpsZen
@@ -32,11 +31,11 @@ export default function App(){
     <Item t={t} c="nav-top inline-flex items-center py-4 whitespace-nowrap hover:text-[#60A8E8] transition-colors">{n}<Chev c="group-hover:rotate-180"/></Item>
     <ul className={"absolute top-full right-0 min-w-[15rem] bg-white shadow-lg rounded-md py-2 border border-ink/10 text-base transition-all duration-200 invisible opacity-0 translate-y-2 "+(dd?"":"group-hover:visible group-hover:opacity-100 group-hover:translate-y-0")}>{kids.map(([k,kt])=><li key={k}><Item t={kt} after={()=>setDd(true)} c="block px-5 py-2 whitespace-nowrap transition-all duration-200 hover:bg-paper hover:text-signal hover:pl-7">{k}</Item></li>)}</ul></div>
     :<div key={n} className="group relative"><Item t={t} c="nav-top inline-flex items-center py-4 whitespace-nowrap hover:text-[#60A8E8] transition-colors">{n}</Item></div>)}</nav>
-   <div className="flex items-center gap-3"><a href={BRIEF} className="btn btn-p py-2.5 whitespace-nowrap">Request a Briefing</a>
+   <div className="flex items-center gap-3"><a href={BRIEF} className="btn btn-p py-2.5 whitespace-nowrap">Request Briefing</a>
     <button type="button" aria-label="Search" className="p-2 text-signal hover:scale-110 transition-transform"><svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div></div>
   <button className="xl:hidden p-2" aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'Close':'Menu'}</button></div>
   {open&&<div className="menu-in xl:hidden px-5 pb-5 flex flex-col max-h-[80vh] overflow-y-auto">{MENU.map(([n,t,kids])=>!kids.length?<Item key={n} t={t} after={close} c="block py-3">{n}</Item>:<div key={n}><button type="button" className="w-full flex items-center justify-between py-3 text-left" aria-expanded={sub===n} onClick={()=>setSub(sub===n?null:n)}>{n}<Chev c={sub===n?'rotate-180':''}/></button>{sub===n&&<ul className="pl-4 pb-2">{kids.map(([k,kt])=><li key={k}><Item t={kt} after={close} c="block py-2 text-ink/80">{k}</Item></li>)}</ul>}</div>)}
-   <div className="pt-3"><a href={BRIEF} className="btn btn-p w-full text-center">Request a Briefing</a></div></div>}
+   <div className="pt-3"><a href={BRIEF} className="btn btn-p w-full text-center">Request Briefing</a></div></div>}
  </header>
  <main key={key} className="page-in"><Routes><Route path="/" element={<Home/>}/><Route path="/opszen" element={<OpsZen/>}/><Route path="/briefing" element={<Briefing/>}/><Route path="/page/:slug" element={<Soon/>}/></Routes></main>
  <footer className="bg-ink text-white/80 mt-20"><div className="wrap py-12 grid gap-8 md:grid-cols-3 text-sm">

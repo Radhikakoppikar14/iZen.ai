@@ -7,7 +7,7 @@ export default function OpsZen(){return(<>
  <h1 className="h-display pb-1 text-4xl md:text-5xl lg:text-6xl !font-light leading-[1.15] rise">OpsZen™: <span className="grad-text">Trusted AI</span> for High-Consequence Work.</h1>
  <p className="mt-5 text-lg text-steel max-w-xl rise">Guides maintainers and inspectors at the point of work, hands-free, online or offline, grounded in approved sources.</p>
  <p className="mt-4 text-sm text-steel rise">Prepare is available now. Perform is available for pilots.</p>
- <div className="mt-7 flex flex-wrap gap-3 rise"><a href={BRIEF} className="btn btn-p">Request a Briefing</a><a href="#pilot" onClick={go('pilot')} className="btn btn-d">How a pilot works</a></div></div>
+ <div className="mt-7 flex flex-wrap gap-3 rise"><a href={BRIEF} className="btn btn-p">Request Briefing</a><a href="#pilot" onClick={go('pilot')} className="btn btn-d">How a pilot works</a></div></div>
  <div className="float flex justify-center"><Img src={IMG.tradewindsBadge} alt="Chief Digital and Artificial Intelligence Office, Tradewinds Solutions Marketplace, Awardable" className="w-full max-w-[22rem] h-auto rise"/></div></div>
  <div className="border-t border-ink/10"><Logos items={[['devx','Army Applications Laboratory DevX Autonomy Marketplace, Award-Ready'],['gsa','GSA MAS approved company']]}/></div></section>
 
@@ -27,4 +27,4 @@ export default function OpsZen(){return(<>
 <section id="pilot" className="wrap pt-16 scroll-mt-20"><H>How a pilot works</H><ol className="grid md:grid-cols-4 gap-4">{[['Scope','Pick the equipment, procedures and team.'],['Setup','Load your approved sources.'],['Workflow validation','Test guidance against real tasks.'],['Success criteria','Agree measures before you start.']].map(([t,d],i)=><li key={t} className="bg-white p-5"><p className="font-bold">{i+1}. {t}</p><p className="text-sm text-steel mt-1">{d}</p></li>)}</ol>
  <h3 className="font-bold text-xl mt-10">Ways to buy</h3><p className="text-steel mt-2">DoW CDAO Tradewinds (Awardable) · Army DevX Autonomy Marketplace (Award-Ready) · GSA MAS contract 47QTCA24D0059.</p></section>
 
-<section className="wrap pt-16 text-center"><H>Let’s talk about your workforce and operations.</H><a href={BRIEF} className="btn btn-p pulse">Request a Briefing</a><p className="mt-4"><Link to="/" className="underline text-steel">Back to home</Link></p></section></>)}
+<section className="wrap pt-16 text-center"><H>Let’s talk about your workforce and operations.</H><a href={BRIEF} className="btn btn-p pulse">Request Briefing</a><p className="mt-4"><Link to="/" className="underline text-steel">Back to home</Link></p></section></>)}
