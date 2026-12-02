@@ -25,17 +25,17 @@ export default function App(){
  useEffect(()=>{setOpen(false);setSub(null);window.scrollTo(0,0);const m=META[pathname]||META['/'];document.title=m[0];document.querySelector('meta[name="description"]')?.setAttribute('content',m[1])},[pathname,key]);
  return(<>
  <header className={"bg-white text-ink sticky top-0 z-20 transition-shadow duration-300 "+(scrolled?"shadow-md":"shadow-sm")}><div aria-hidden="true" className="absolute left-0 top-0 h-[3px] bg-gradient-to-r from-[#5B9BED] to-[#CA64BD]" style={{width:(prog*100)+"%"}}/><div className={"w-full px-5 lg:px-8 flex items-center justify-between transition-all duration-300 "+(scrolled?"h-16":"h-20")}>
-  <Link to="/" aria-label="iZen ai home"><img src={L+'/wp-content/uploads/2024/06/iZEN_LOGO-New-Options-2-2-68x68.png'} alt="iZen ai" className={"transition-all duration-300 "+(scrolled?"h-11 w-11":"h-14 w-14")}/></Link>
-  <div className="hidden xl:flex items-center gap-6 xl:gap-8">
-   <nav className="flex items-center gap-8 text-[17px]">{MENU.map(([n,t,kids])=>kids.length?<div key={n} className="group relative" onMouseLeave={()=>setDd(false)}>
+  <Link to="/" aria-label="iZen ai home"><span className="logo-wrap"><img src={L+'/wp-content/uploads/2024/06/iZEN_LOGO-New-Options-2-2-68x68.png'} alt="iZen ai" className={"logo-img transition-all duration-300 "+(scrolled?"h-11 w-11":"h-14 w-14")}/></span></Link>
+  <div className="hidden xl:flex flex-1 items-center">
+   <nav className="mx-auto flex items-center gap-9 text-[15px] font-medium text-[#14193A]">{MENU.map(([n,t,kids])=>kids.length?<div key={n} className="group relative" onMouseLeave={()=>setDd(false)}>
     <Item t={t} c="nav-top inline-flex items-center py-4 whitespace-nowrap hover:text-[#60A8E8] transition-colors">{n}<Chev c="group-hover:rotate-180"/></Item>
     <ul className={"absolute top-full right-0 min-w-[15rem] bg-white shadow-lg rounded-md py-2 border border-ink/10 text-base transition-all duration-200 invisible opacity-0 translate-y-2 "+(dd?"":"group-hover:visible group-hover:opacity-100 group-hover:translate-y-0")}>{kids.map(([k,kt])=><li key={k}><Item t={kt} after={()=>setDd(true)} c="block px-5 py-2 whitespace-nowrap transition-all duration-200 hover:bg-paper hover:text-signal hover:pl-7">{k}</Item></li>)}</ul></div>
     :<div key={n} className="group relative"><Item t={t} c="nav-top inline-flex items-center py-4 whitespace-nowrap hover:text-[#60A8E8] transition-colors">{n}</Item></div>)}</nav>
-   <div className="flex items-center gap-3"><a href={BRIEF} className="btn btn-p py-2.5 whitespace-nowrap">Request Briefing</a>
-    <button type="button" aria-label="Search" className="p-2 text-signal hover:scale-110 transition-transform"><svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div></div>
+   <div className="flex items-center gap-3"><a href={BRIEF} className="btn-ind">Request Briefing</a>
+    </div></div>
   <button className="xl:hidden p-2" aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'Close':'Menu'}</button></div>
   {open&&<div className="menu-in xl:hidden px-5 pb-5 flex flex-col max-h-[80vh] overflow-y-auto">{MENU.map(([n,t,kids])=>!kids.length?<Item key={n} t={t} after={close} c="block py-3">{n}</Item>:<div key={n}><button type="button" className="w-full flex items-center justify-between py-3 text-left" aria-expanded={sub===n} onClick={()=>setSub(sub===n?null:n)}>{n}<Chev c={sub===n?'rotate-180':''}/></button>{sub===n&&<ul className="pl-4 pb-2">{kids.map(([k,kt])=><li key={k}><Item t={kt} after={close} c="block py-2 text-ink/80">{k}</Item></li>)}</ul>}</div>)}
-   <div className="pt-3"><a href={BRIEF} className="btn btn-p w-full text-center">Request Briefing</a></div></div>}
+   <div className="pt-3"><a href={BRIEF} className="btn-ind w-full text-center">Request Briefing</a></div></div>}
  </header>
  <main key={key} className="page-in"><Routes><Route path="/" element={<Home/>}/><Route path="/opszen" element={<OpsZen/>}/><Route path="/briefing" element={<Briefing/>}/><Route path="/page/:slug" element={<Soon/>}/></Routes></main>
  <footer className="bg-ink text-white/80 mt-20"><div className="wrap py-12 grid gap-8 md:grid-cols-3 text-sm">
