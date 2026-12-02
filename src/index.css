@@ -174,3 +174,73 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-off
 /* FINAL: ZenLight card clears the technician's head completely (card bottom stays above the headband) */
 .hero-art .hc-1{left:-7%!important;top:-17%!important;width:50%!important}
 @media (max-width:1023px){.hero-art .hc-1{top:-14%!important}}
+
+/* ---- Dark hero with before/on-the-job timeline (reference design), no image ---- */
+.hero-d{background:radial-gradient(900px 520px at 88% 18%,#2B2D78 0%,transparent 62%),#17184A;color:#fff}
+.hero-d .hero-h{color:#fff;max-width:600px}
+.hero-d .hero-h .hl>span{background-image:linear-gradient(90deg,#9EA2FF,#C9A8FF,#9EA2FF)}
+.hero-d .hw.hl::after{background:linear-gradient(90deg,#9EA2FF,#C9A8FF)}
+.hero-d .hero-p{color:rgba(255,255,255,.78)}
+.hero-d .btn-ind{background:#5B5FEA}.hero-d .btn-ind:hover{background:#4C50D8}
+.hero-d .btn-ind-o{background:transparent;color:#fff;border-color:rgba(255,255,255,.38)}.hero-d .btn-ind-o:hover{border-color:#fff;background:rgba(255,255,255,.07)}
+.hbadges{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:3.2rem 0 0;padding:0;list-style:none}
+.hb{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);border-radius:10px;padding:13px 10px;text-align:center;font-size:13px;font-weight:500;color:#E6E8FF;transition:background-color .25s,border-color .25s}
+.hb:hover{background:rgba(255,255,255,.1);border-color:rgba(158,162,255,.7)}
+@media (max-width:768px){.hbadges{grid-template-columns:repeat(2,1fr)}}
+.tl{position:relative;list-style:none;margin:0 auto;padding:0;width:100%;max-width:440px}
+.tl::before{content:'';position:absolute;left:19px;top:22px;bottom:30px;width:2px;background:linear-gradient(#7C7FF5,rgba(124,127,245,.35));transform-origin:top;transform:scaleY(0);animation:tlLine 1.5s cubic-bezier(.3,.7,.2,1) .9s forwards}
+@keyframes tlLine{to{transform:scaleY(1)}}
+.tl-i{position:relative;display:flex;gap:18px;padding-bottom:34px}
+.tl-last{padding-bottom:0;align-items:center}
+.tl-n{flex:none;width:40px;height:40px;border-radius:50%;background:#8487F7;color:#14153F;font-weight:700;display:grid;place-items:center;position:relative;z-index:1;animation:nodePulse 3s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes nodePulse{0%,100%{box-shadow:0 0 0 0 rgba(132,135,247,.5)}55%{box-shadow:0 0 0 11px rgba(132,135,247,0)}}
+.tl-ck{background:#17184A;border:2px solid #8487F7;animation:none}
+.tl-k{font-size:10.5px;font-weight:600;letter-spacing:.1em;color:#A6A9FF}
+.tl-t{margin-top:4px;font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:#fff;line-height:1.2}
+.tl-d{margin-top:6px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.74)}
+.tl-a{margin-top:6px;font-size:12.5px;line-height:1.5;color:#A6A9FF}
+.tl-end{font-size:17px;font-weight:600;color:#fff}
+@media (prefers-reduced-motion:reduce){.tl::before{animation:none;transform:none}.tl-n{animation:none}}
+
+/* ---- FINAL: original izen.ai light theme (white, blue->pink gradient, pill buttons) with the before/on-the-job timeline ---- */
+.hw{padding-bottom:.14em;margin-bottom:-.14em}
+.gw{background-image:linear-gradient(90deg,var(--grad-from),var(--grad-to));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
+.tl{background:#fff;border:1px solid #E3E8F3;border-radius:20px;padding:30px 28px;box-shadow:0 24px 50px -30px rgba(36,52,76,.35);max-width:460px}
+.tl::before{left:47px;top:50px;bottom:56px;background:linear-gradient(var(--grad-from),var(--grad-to))}
+.tl-n{background:linear-gradient(135deg,var(--grad-from),var(--grad-to));color:#fff}
+@keyframes nodePulse{0%,100%{box-shadow:0 0 0 0 rgba(145,127,213,.45)}55%{box-shadow:0 0 0 11px rgba(145,127,213,0)}}
+.tl-ck{background:#fff;border:2px solid var(--signal)}
+.tl-k{color:var(--teal)}
+.tl-t{font-family:inherit;color:var(--ink);font-weight:600}
+.tl-d{color:var(--steel);opacity:.85}
+.tl-a{color:var(--teal)}
+.tl-end{color:var(--ink)}
+.hb{border:1px solid #DCE3F0;background:#fff;color:var(--ink);font-weight:500}
+.hb:hover{background:#F7F9FD;border-color:var(--signal)}
+.hbadges{margin-top:3rem}
+
+/* ---- More motion: flowing gradient, drifting blobs, travelling dot, step-by-step highlight, shimmering badges ---- */
+.gw{animation:gwHue 6s ease-in-out infinite}
+@keyframes gwHue{0%,100%{filter:hue-rotate(0deg)}50%{filter:hue-rotate(28deg) saturate(1.15)}}
+.blob-a{animation:blobA 13s ease-in-out infinite alternate}
+.blob-b{animation:blobB 17s ease-in-out infinite alternate}
+@keyframes blobA{to{transform:translate3d(60px,40px,0) scale(1.12)}}
+@keyframes blobB{to{transform:translate3d(-70px,-30px,0) scale(1.1)}}
+.btn-p{position:relative;overflow:hidden}
+.btn-p::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-130%);animation:shine 5s ease-in-out 2.5s infinite;pointer-events:none}
+.tl{animation:tlFloat 6s ease-in-out infinite alternate}
+@keyframes tlFloat{from{translate:0 0}to{translate:0 -8px}}
+.tl::after{content:'';position:absolute;left:43px;top:46px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--grad-to);box-shadow:0 0 12px 3px rgba(202,100,189,.55);z-index:2;animation:tlDot 4.5s ease-in-out 2.2s infinite}
+@keyframes tlDot{0%{top:50px;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:calc(100% - 62px);opacity:0}}
+.tl-n{animation:nodePop .7s cubic-bezier(.3,1.6,.5,1) var(--d,0s) backwards,nodePulse 3s ease-in-out var(--d,0s) infinite,stepOn 9s ease-in-out var(--s,3s) infinite}
+.tl-ck{animation:nodePop .7s cubic-bezier(.3,1.6,.5,1) var(--d,0s) backwards,stepOn 9s ease-in-out var(--s,3s) infinite}
+@keyframes nodePop{from{transform:scale(0) rotate(-120deg);opacity:0}}
+@keyframes stepOn{0%{transform:scale(1)}6%,26%{transform:scale(1.2)}34%,100%{transform:scale(1)}}
+.tl-t,.tl-end{animation:titleOn 9s ease-in-out var(--s,3s) infinite}
+.tl-i{--s:inherit}
+@keyframes titleOn{0%{color:var(--ink)}6%,26%{color:var(--signal)}34%,100%{color:var(--ink)}}
+.hb{position:relative;overflow:hidden;transition:translate .25s,border-color .25s,background-color .25s,box-shadow .25s}
+.hb:hover{translate:0 -4px;box-shadow:0 14px 26px -16px rgba(36,52,76,.5)}
+.hb::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(91,155,237,.18) 50%,transparent 65%);transform:translateX(-130%);animation:shine 6s ease-in-out infinite;pointer-events:none}
+.hb:nth-child(2)::after{animation-delay:1.2s}.hb:nth-child(3)::after{animation-delay:2.4s}.hb:nth-child(4)::after{animation-delay:3.6s}
+@media (prefers-reduced-motion:reduce){.gw,.blob-a,.blob-b,.btn-p::after,.tl,.tl::after,.tl-n,.tl-ck,.tl-t,.tl-end,.hb::after{animation:none!important}}
