@@ -1,4 +1,4 @@
-import {Link} from 'react-router-dom';import {BRIEF} from '../App.jsx';import {IMG,Img,Logos} from '../images.jsx';import {CountUp} from '../motion.jsx';
+import {Link} from 'react-router-dom';import {BRIEF} from '../App.jsx';import {IMG,Img,Logos} from '../images.jsx';
 // HashRouter treats "#id" as a route, so in-page anchors scroll via JS instead of href="#id"
 const go=id=>e=>{e.preventDefault();document.getElementById(id)?.scrollIntoView()};
 const Card=({name,role,line,status,buy,to,ext})=>(<div className="bg-paper border border-[#DCE4F8] p-7 rise flex flex-col">
@@ -28,8 +28,6 @@ export default function Home(){return(<>
   </ul>
   <Logos items={[['devx','Army Applications Laboratory DevX Autonomy Marketplace, Award-Ready'],['tradewinds','DoW CDAO Tradewinds Solutions Marketplace, Awardable'],['gsa','GSA MAS approved company']]}/></div></section>
 
-<section className="wrap pt-20"><h2 className="h-display text-3xl md:text-4xl font-extrabold max-w-2xl">The work has to get done, even when the expert isn’t there.</h2>
- <div className="grid md:grid-cols-3 gap-8 mt-10">{[['~75%','of maintainers lacked the necessary experience at one Air Force base (GAO-26-109154, June 2026).'],['<30%','of their time is what maintainers can spend actually fixing equipment (McKinsey, 2021).'],['~$125K','per hour is a typical industrial outage cost (ABB, 2023).']].map(([n,t])=><div key={n} className="border-l-4 border-signal pl-4"><CountUp text={n}/><p className="mt-2 text-steel">{t}</p></div>)}</div></section>
 
 <section id="how-it-fits" className="wrap pt-20 scroll-mt-20"><h2 className="h-display text-3xl md:text-4xl font-extrabold">How it fits together</h2>
  <ol className="grid md:grid-cols-3 gap-5 mt-8">{[['Prepare with ZenLight','Workers train on your approved content with personalized, scenario-based learning.'],['Inspect and maintain with OpsZen','Hands-free, source-grounded guidance at the point of work.'],['Document a traceable record','Every step is auditable against approved sources.']].map(([t,d],i)=><li key={t} className="bg-white p-6 border-t-4 border-teal"><p className="font-bold text-xl">{i+1}. {t}</p><p className="mt-2 text-steel">{d}</p></li>)}</ol>
@@ -44,7 +42,7 @@ export default function Home(){return(<>
 <section className="wrap pt-20"><div className="bg-white p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
  <div><h3 className="font-bold text-xl">Building the cleared, AI-ready workforce</h3><p className="mt-2 text-steel">Boots2Bytes® and iZen-Academy run on ZenLight® and show it works with real learners.</p>
   <a className="btn btn-d mt-5" href="#/page/workforce-programs">See Workforce Programs</a></div>
- <ul className="flex flex-wrap items-center gap-6 md:justify-end">{[['skillbridge','DoD SkillBridge partner'],['defense2024','2024 Defense Innovation Challenge awardee']].map(([k,a])=><li key={k}><Img src={IMG[k]} alt={a} className="h-24 w-auto max-w-[12rem] object-contain"/></li>)}</ul></div></section>
+ <ul className="flex flex-wrap items-center gap-6 md:justify-end">{[['skillbridge','DoD SkillBridge partner']].map(([k,a])=><li key={k}><Img src={IMG[k]} alt={a} className="h-24 w-auto max-w-[12rem] object-contain"/></li>)}</ul></div></section>
 
 <section className="wrap pt-20 text-center"><h2 className="h-display text-3xl md:text-4xl font-extrabold">Let’s talk about your workforce and operations.</h2><a href={BRIEF} className="btn btn-p mt-6 pulse">Request Briefing</a></section>
 </>)}

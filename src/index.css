@@ -5,12 +5,12 @@
      ink = headings and dark panels, steel = body text, paper = page background tint,
      signal = buttons/links (original Book a Demo blue), teal = step accents (mid of the gradient) */
   --ink:#24344C; --steel:#1E283A; --paper:#F7F9FD; --signal:#0082FE; --teal:#917FD5;
-  --grad-from:#5B9BED; --grad-to:#CA64BD; /* original headline gradient: blue (left) to pink (right) */
+  --grad-from:#5B9BED; --grad-to:#CA64BD; --grad-mid:#917FD5; /* original headline gradient: blue (left) to pink (right) */
 }
 body{@apply bg-paper text-steel font-sans antialiased}
 h1,h2,h3{color:var(--ink)}
 .h-display{font-weight:600;letter-spacing:-.01em}
-.grad-text{background:linear-gradient(90deg,var(--grad-from),var(--grad-to));background-size:160% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
+.grad-text{background:linear-gradient(90deg,var(--grad-from),var(--grad-to));background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
 html{scroll-behavior:smooth}
 a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
 .btn{@apply inline-block px-6 py-3 font-normal rounded-full transition-colors}
@@ -74,7 +74,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-off
  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-40px,30px) scale(1.15)}}
  @keyframes drift2{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,-30px) scale(1.2)}}
  @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(0,130,254,.45)}70%{box-shadow:0 0 0 14px rgba(0,130,254,0)}}
- .grad-text{animation:shimmer 6s ease-in-out infinite alternate}
+ 
  .blob-a{animation:drift 14s ease-in-out infinite alternate}
  .blob-b{animation:drift2 18s ease-in-out infinite alternate}
  .rise:nth-child(2){animation-delay:.12s}.rise:nth-child(3){animation-delay:.24s}.rise:nth-child(4){animation-delay:.36s}.rise:nth-child(5){animation-delay:.48s}.rise:nth-child(6){animation-delay:.6s}
@@ -105,15 +105,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-off
 .hero-toast{position:absolute;left:4%;bottom:-5%;display:flex;align-items:center;gap:8px;background:#161B33;color:#fff;font-size:12.5px;font-weight:600;border-radius:10px;padding:10px 16px;box-shadow:0 12px 28px -12px rgba(20,25,58,.6)}
 @media (max-width:640px){.hc-1{left:-2%}.hc-2{right:-2%}.hc-t{font-size:12px}}
 
-/* ---- Animated logo: spin-in on load, soft breathing glow, turns on hover ---- */
+/* ---- Logo: plain, no effects ---- */
 .logo-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:9999px}
-.logo-wrap::before{content:'';position:absolute;inset:-5px;border-radius:9999px;background:conic-gradient(from 0deg,#5B9BED,#CA64BD,#5B9BED);opacity:0;filter:blur(7px);transition:opacity .35s}
-.logo-wrap:hover::before{opacity:.55}
-.logo-img{position:relative;animation:logoIn 1s cubic-bezier(.2,.8,.2,1) backwards,logoBreath 4.5s ease-in-out 1.2s infinite}
-.logo-wrap:hover .logo-img{transform:rotate(360deg) scale(1.08);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-@keyframes logoIn{from{opacity:0;transform:rotate(-200deg) scale(.5)}to{opacity:1;transform:none}}
-@keyframes logoBreath{0%,100%{filter:drop-shadow(0 0 0 rgba(91,155,237,0))}50%{filter:drop-shadow(0 0 9px rgba(202,100,189,.45))}}
-@media (prefers-reduced-motion:reduce){.logo-img{animation:none}.logo-wrap:hover .logo-img{transform:none}}
 
 /* ---- Hero image: original illustration; the three labels are live text laid over it ---- */
 .hero-art{aspect-ratio:455/448;max-width:455px}
@@ -127,9 +120,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-off
 .hw{position:relative;display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
 .hw>span{display:inline-block;transform:translateY(115%);animation:hwUp .85s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*75ms + 150ms)}
 @keyframes hwUp{to{transform:none}}
-.hero-h .hl>span{background:linear-gradient(90deg,#4046C8,#8B5CF6,#4046C8);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hwUp .85s cubic-bezier(.2,.8,.2,1) forwards,hlShift 5s linear infinite;animation-delay:calc(var(--i)*75ms + 150ms),0s}
+.hero-h .hl>span{background:linear-gradient(90deg,var(--grad-from),var(--grad-to));background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hwUp .85s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*75ms + 150ms)}
 @keyframes hlShift{to{background-position:-220% 0}}
-.hw.hl::after{content:'';position:absolute;left:0;bottom:.06em;height:3px;width:100%;border-radius:3px;background:linear-gradient(90deg,#4046C8,#A78BFA);transform:scaleX(0);transform-origin:left;animation:ulDraw .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*75ms + 850ms)}
+.hw.hl::after{content:'';position:absolute;left:0;bottom:.06em;height:3px;width:100%;border-radius:3px;background:linear-gradient(90deg,var(--grad-from),var(--grad-to));transform:scaleX(0);transform-origin:left;animation:ulDraw .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*75ms + 850ms)}
 @keyframes ulDraw{to{transform:scaleX(1)}}
 .hx{opacity:0;transform:translateY(18px);animation:hxIn .85s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
 @keyframes hxIn{to{opacity:1;transform:none}}
@@ -178,8 +171,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-off
 /* ---- Dark hero with before/on-the-job timeline (reference design), no image ---- */
 .hero-d{background:radial-gradient(900px 520px at 88% 18%,#2B2D78 0%,transparent 62%),#17184A;color:#fff}
 .hero-d .hero-h{color:#fff;max-width:600px}
-.hero-d .hero-h .hl>span{background-image:linear-gradient(90deg,#9EA2FF,#C9A8FF,#9EA2FF)}
-.hero-d .hw.hl::after{background:linear-gradient(90deg,#9EA2FF,#C9A8FF)}
+.hero-d .hero-h .hl>span{background-image:linear-gradient(90deg,var(--grad-from),var(--grad-to))}
+.hero-d .hw.hl::after{background:linear-gradient(90deg,var(--grad-from),var(--grad-to))}
 .hero-d .hero-p{color:rgba(255,255,255,.78)}
 .hero-d .btn-ind{background:#5B5FEA}.hero-d .btn-ind:hover{background:#4C50D8}
 .hero-d .btn-ind-o{background:transparent;color:#fff;border-color:rgba(255,255,255,.38)}.hero-d .btn-ind-o:hover{border-color:#fff;background:rgba(255,255,255,.07)}
@@ -220,8 +213,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-off
 .hbadges{margin-top:3rem}
 
 /* ---- More motion: flowing gradient, drifting blobs, travelling dot, step-by-step highlight, shimmering badges ---- */
-.gw{animation:gwHue 6s ease-in-out infinite}
-@keyframes gwHue{0%,100%{filter:hue-rotate(0deg)}50%{filter:hue-rotate(28deg) saturate(1.15)}}
 .blob-a{animation:blobA 13s ease-in-out infinite alternate}
 .blob-b{animation:blobB 17s ease-in-out infinite alternate}
 @keyframes blobA{to{transform:translate3d(60px,40px,0) scale(1.12)}}
@@ -243,4 +234,18 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-off
 .hb:hover{translate:0 -4px;box-shadow:0 14px 26px -16px rgba(36,52,76,.5)}
 .hb::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(91,155,237,.18) 50%,transparent 65%);transform:translateX(-130%);animation:shine 6s ease-in-out infinite;pointer-events:none}
 .hb:nth-child(2)::after{animation-delay:1.2s}.hb:nth-child(3)::after{animation-delay:2.4s}.hb:nth-child(4)::after{animation-delay:3.6s}
-@media (prefers-reduced-motion:reduce){.gw,.blob-a,.blob-b,.btn-p::after,.tl,.tl::after,.tl-n,.tl-ck,.tl-t,.tl-end,.hb::after{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.blob-a,.blob-b,.btn-p::after,.tl,.tl::after,.tl-n,.tl-ck,.tl-t,.tl-end,.hb::after{animation:none!important}}
+/* ---- Headline colour: one continuous blue -> pink gradient flowing across ALL lines (matches "Unleash Learning / Empower Workforce") ---- */
+.hero-h{
+  background:linear-gradient(to bottom right,var(--grad-from),var(--grad-to));
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+}
+/* words no longer paint their own gradient; they inherit the headline's single gradient */
+.hero-h .gw,
+.hero-h .hl>span,
+.hero-d .hero-h .hl>span{background:none;-webkit-text-fill-color:transparent;color:transparent}
+/* a transform on a word would stop the parent gradient showing through, so the word reveal slides with `top` instead */
+.hero-h .hw>span{transform:none;position:relative;top:1.2em;animation-name:hwTop}
+@keyframes hwTop{to{top:0}}
+@media (prefers-reduced-motion:reduce){.hero-h .hw>span{top:0}}
