@@ -1,9 +1,9 @@
 import {useState,useEffect} from 'react';import {useReveal,useScrolled,useProgress} from './motion.jsx';
 import {Routes,Route,Link,useLocation,useNavigate} from 'react-router-dom';
-import Home from './pages/Home.jsx';import OpsZen from './pages/OpsZen.jsx';import Soon from './pages/Soon.jsx';import Briefing from './pages/Briefing.jsx';
+import Home from './pages/Home.jsx';import OpsZen from './pages/OpsZen.jsx';import Soon from './pages/Soon.jsx';import Briefing from './pages/Briefing.jsx';import ZenLight from './pages/ZenLight.jsx';
 const L='https://izen.ai';
 export const BRIEF='#/briefing';
-const META={'/':['iZen ai | ZenLight and OpsZen: Trusted AI for the workforce and the work','ZenLight prepares the workforce. OpsZen guides the work. Trusted AI for high-consequence frontline work, available through SBIR Phase III, GSA MAS, Tradewinds and Army DevX.'],'/opszen':['OpsZen™: Trusted AI for High-Consequence Work | iZen ai','OpsZen guides maintainers and inspectors at the point of work, hands-free, online or offline, grounded in approved sources. Available for pilots through Tradewinds, Army DevX and GSA MAS.']};
+const META={'/':['iZen ai | ZenLight and OpsZen: Trusted AI for the workforce and the work','ZenLight prepares the workforce. OpsZen guides the work. Trusted AI for high-consequence frontline work, available through SBIR Phase III, GSA MAS, Tradewinds and Army DevX.'],'/opszen':['OpsZen™: Trusted AI for High-Consequence Work | iZen ai','OpsZen guides maintainers and inspectors at the point of work, hands-free, online or offline, grounded in approved sources. Available for pilots through Tradewinds, Army DevX and GSA MAS.'],'/page/zenlight':['ZenLight®: Smarter Learning Enhanced by AI | iZen ai','ZenLight is your "Guide on the Side": an advanced conversational AI companion that transforms learning within the LMS, through text and voice.']};
 const P=(id,page='/')=>({page,id});
 const S=k=>({to:'/page/'+k});
 // Menu (Website Updates Nov-2026): Platform, Programs, Work With Us, Resources, Company, then the Request Briefing button. No "Services" item. Every link stays inside this site: built pages, sections of Home/OpsZen, or a "being prepared" page.
@@ -37,7 +37,7 @@ export default function App(){
   {open&&<div className="menu-in xl:hidden px-5 pb-5 flex flex-col max-h-[80vh] overflow-y-auto">{MENU.map(([n,t,kids])=>!kids.length?<Item key={n} t={t} after={close} c="block py-3">{n}</Item>:<div key={n}><button type="button" className="w-full flex items-center justify-between py-3 text-left" aria-expanded={sub===n} onClick={()=>setSub(sub===n?null:n)}>{n}<Chev c={sub===n?'rotate-180':''}/></button>{sub===n&&<ul className="pl-4 pb-2">{kids.map(([k,kt])=><li key={k}><Item t={kt} after={close} c="block py-2 text-ink/80">{k}</Item></li>)}</ul>}</div>)}
    <div className="pt-3"><a href={BRIEF} className="btn btn-p w-full text-center">Request Briefing</a></div></div>}
  </header>
- <main key={key} className="page-in"><Routes><Route path="/" element={<Home/>}/><Route path="/opszen" element={<OpsZen/>}/><Route path="/briefing" element={<Briefing/>}/><Route path="/page/:slug" element={<Soon/>}/></Routes></main>
+ <main key={key} className="page-in"><Routes><Route path="/" element={<Home/>}/><Route path="/opszen" element={<OpsZen/>}/><Route path="/briefing" element={<Briefing/>}/><Route path="/page/zenlight" element={<ZenLight/>}/><Route path="/page/:slug" element={<Soon/>}/></Routes></main>
  <footer className="bg-ink text-white/80 mt-20"><div className="wrap py-12 grid gap-8 md:grid-cols-3 text-sm">
   <div><p className="font-bold text-white text-base mb-2">iZen ai, Inc.</p><p>Builds trusted AI that prepares the workforce and guides the work.</p></div>
   <div><p className="font-semibold text-white mb-2">Explore</p><ul className="space-y-1">{[['Investors','#/page/investors'],['Capability Statement','#/page/capability-statement'],['GSA Schedule (47QTCA24D0059)','#/page/government'],['Privacy Policy','#/page/privacy-policy']].map(([n,t])=><li key={n}><a className="hover:text-white" href={t}>{n}</a></li>)}</ul></div>
