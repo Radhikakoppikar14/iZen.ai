@@ -1,4 +1,4 @@
-import {Link} from 'react-router-dom';import {BRIEF} from '../App.jsx';import {Img} from '../images.jsx';
+import BackHome from '../BackHome.jsx';import {Link} from 'react-router-dom';import {BRIEF} from '../App.jsx';import {Img} from '../images.jsx';
 const GIF='https://izen.ai/wp-content/uploads/2025/03/ZenLight-Chat-Screenshot-Animated-Slow-2.gif';
 const H=({children})=><h2 className="h-display text-3xl font-extrabold mb-6">{children}</h2>;
 const FEATURES=[
@@ -20,7 +20,7 @@ export default function ZenLight(){return(<>
 <section className="wrap pt-16"><H>Meet ZenLight®</H>
  <p className="text-lg text-steel max-w-3xl">Your <b className="text-ink">“Guide on the Side”</b> – an advanced conversational AI companion designed to transform learning within the LMS.</p>
  <div className="grid md:grid-cols-3 gap-5 mt-8">{FEATURES.map(([k,t,d])=><div key={t} className="bg-white p-6"><p className="text-sm font-semibold text-signal">{k}</p><h3 className="text-xl font-bold mt-1">{t}</h3><p className="text-steel mt-2">{d}</p></div>)}</div>
- <div className="mt-8"><a href={BRIEF} className="btn btn-p">Book a Demo</a></div></section>
+</section>
 
 <section className="wrap pt-16 text-center"><H>Ready to explore truly flexible eLearning?</H><a href={BRIEF} className="btn btn-p pulse">Book a Demo</a>
- <p className="mt-4"><Link to="/" className="underline text-steel">Back to home</Link></p></section></>)}
+ <p className="mt-6"><BackHome/></p></section></>)}

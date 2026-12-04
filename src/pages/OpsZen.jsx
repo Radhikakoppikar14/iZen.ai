@@ -1,4 +1,4 @@
-import {Link} from 'react-router-dom';import {BRIEF} from '../App.jsx';import {IMG,Img,Logos} from '../images.jsx';import {CountUp} from '../motion.jsx';
+import BackHome from '../BackHome.jsx';import {Link} from 'react-router-dom';import {BRIEF} from '../App.jsx';import {IMG,Img,Logos} from '../images.jsx';import {CountUp} from '../motion.jsx';
 // HashRouter treats "#id" as a route, so in-page anchors scroll via JS instead of href="#id"
 const go=id=>e=>{e.preventDefault();document.getElementById(id)?.scrollIntoView()};
 const H=({children})=><h2 className="h-display text-3xl font-extrabold mb-6">{children}</h2>;
@@ -27,4 +27,4 @@ export default function OpsZen(){return(<>
 <section id="pilot" className="wrap pt-16 scroll-mt-20"><H>How a pilot works</H><ol className="grid md:grid-cols-4 gap-4">{[['Scope','Pick the equipment, procedures and team.'],['Setup','Load your approved sources.'],['Workflow validation','Test guidance against real tasks.'],['Success criteria','Agree measures before you start.']].map(([t,d],i)=><li key={t} className="bg-white p-5"><p className="font-bold">{i+1}. {t}</p><p className="text-sm text-steel mt-1">{d}</p></li>)}</ol>
  <h3 className="font-bold text-xl mt-10">Ways to buy</h3><p className="text-steel mt-2">DoW CDAO Tradewinds (Awardable) · Army DevX Autonomy Marketplace (Award-Ready) · GSA MAS contract 47QTCA24D0059.</p></section>
 
-<section className="wrap pt-16 text-center"><H>Let’s talk about your workforce and operations.</H><a href={BRIEF} className="btn btn-p pulse">Request Briefing</a><p className="mt-4"><Link to="/" className="underline text-steel">Back to home</Link></p></section></>)}
+<section className="wrap pt-16 text-center"><H>Let’s talk about your workforce and operations.</H><a href={BRIEF} className="btn btn-p pulse">Request Briefing</a><p className="mt-6"><BackHome/></p></section></>)}

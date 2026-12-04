@@ -1,0 +1,4 @@
+import {Link} from 'react-router-dom';
+// One "Back to home" button (home icon beside the label) shared by every page.
+// Icon is inline with the text, so it does not depend on flex/grid classes.
+export default function BackHome({className=''}){return(<Link to="/" className={'btn btn-d whitespace-nowrap '+className} style={{paddingTop:'.55rem',paddingBottom:'.55rem',paddingLeft:'1.25rem',paddingRight:'1.25rem'}}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:'inline-block',verticalAlign:'-3px',marginRight:'8px'}}><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Back to home</Link>)}

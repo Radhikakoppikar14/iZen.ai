@@ -1,4 +1,4 @@
-import {useState} from 'react';import {Link} from 'react-router-dom';
+import BackHome from '../BackHome.jsx';import {useState} from 'react';import {Link} from 'react-router-dom';
 const INT=['ZenLight','OpsZen pilot','iZen-LEAP','SBIR Phase III award','Partnership','Investor','Workforce Programs','Other'];
 const AREA=['Training','Maintenance','Inspection','Other'];
 const F=({label,children})=><label className="block text-sm font-semibold text-ink">{label}<div className="mt-1 font-normal">{children}</div></label>;
@@ -18,4 +18,4 @@ export default function Briefing(){const [v,setV]=useState({name:'',org:'',role:
    <F label="Message"><textarea rows="4" className={inp} value={v.msg} onChange={set('msg')}/></F>
    <button type="submit" className="btn btn-p justify-self-start">Send request</button>
    <p className="text-xs text-steel">Sending opens your email app with the request ready to send to info@iZen.ai. By submitting, you agree to our <a className="underline" href="#/page/privacy-policy">Privacy Policy</a>.</p></form>
-  <p className="mt-6"><Link to="/" className="underline text-steel">Back to home</Link></p></section>)}
+  <p className="mt-6"><BackHome/></p></section>)}
